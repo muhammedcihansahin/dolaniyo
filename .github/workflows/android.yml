@@ -94,6 +94,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
+
       - uses: actions/download-artifact@v4
         with:
           name: dolaniyo-v${{ needs.build.outputs.version }}-apk
@@ -102,11 +104,12 @@ jobs:
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           TAG="v${{ needs.build.outputs.version }}"
           APK="release-assets/${{ needs.build.outputs.apk_name }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
           else
-            gh release create "$TAG" "$APK" --title "Yılan.io ${TAG}" --generate-notes
+            gh release create "$TAG" "$APK" --target "${{ github.sha }}" --title "Yılan.io ${TAG}" --generate-notes
           fi
