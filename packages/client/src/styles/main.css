@@ -664,14 +664,30 @@ body.touch #boost-btn.pressed {
   stroke-linejoin: round;
 }
 
-/* Dokunmatikte sağ alt köşe hızlanma düğmesinin: mini harita sol alta, istatistikler sol üste */
+/* Dokunmatikte alt köşeler parmak kontrolüne ayrılır: mini harita sol üste, istatistikler üst şeride */
 body.touch #minimap-box {
+  top: calc(var(--edge-t) + var(--corner-btn) + 10px);
+  bottom: auto;
   right: auto;
   left: var(--edge-l);
 }
 
-/* Dokunmatikte fare yok: düğmeler hep görünür, haritanın sağında */
+body.touch #minimap-box.mm-size-0 {
+  --minimap: clamp(82px, 19vmin, 130px);
+}
+
+body.touch #minimap-box.mm-size-1 {
+  --minimap: clamp(104px, 25vmin, 175px);
+}
+
+body.touch #minimap-box.mm-size-2 {
+  --minimap: clamp(136px, 35vmin, 240px);
+}
+
+/* Dokunmatikte fare yok: düğmeler hep görünür, haritanın sağ üst yanında */
 body.touch #minimap-zoom {
+  top: 4px;
+  bottom: auto;
   right: auto;
   left: calc(100% + 6px);
   opacity: 0.8;
@@ -679,14 +695,35 @@ body.touch #minimap-zoom {
 }
 
 body.touch #stats {
-  top: calc(var(--edge-t) + var(--corner-btn) + 8px);
+  top: var(--edge-t);
   bottom: auto;
+  left: calc(var(--edge-l) + (var(--corner-btn) * 2) + 16px);
+  right: calc(var(--edge-r) + min(16.8em, 43vw));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.7em;
+  line-height: 1.25;
+  font-size: 0.9em;
 }
 
-/* Dar dikey ekranda skor tablosu da küçülür */
+body.touch:has(#fs-btn[hidden]) #stats {
+  left: calc(var(--edge-l) + var(--corner-btn) + 10px);
+}
+
+/* Dar dikey ekranda skor tablosu ve üst şerit küçülür */
 @media (max-width: 480px) {
   #leaderboard {
     font-size: 0.9em;
+  }
+
+  body.touch #stats {
+    font-size: 0.8em;
+    gap: 0.1em 0.5em;
+  }
+
+  body.touch:not(:has(#fs-btn[hidden])) #minimap-box {
+    top: calc(var(--edge-t) + var(--corner-btn) + 20px);
   }
 }
 
