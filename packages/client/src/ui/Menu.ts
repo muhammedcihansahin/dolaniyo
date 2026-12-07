@@ -1,4 +1,5 @@
 import {
+  GAME_VERSION,
   MAX_BOTS,
   NICK_MAX_CHARS,
   ROOM_MAX_CHARS,
@@ -10,6 +11,7 @@ import {
 import { onLangChange, t, type MessageKey } from '../i18n';
 import { isTouch, onTouchChange } from '../input/device';
 import type { RoomInfo } from '../net/NetGame';
+import { isAndroidApp } from '../platform/android';
 import { storage } from '../storage';
 
 const LOGO_WORDS = ['Yılan', 'Dolan', 'Cihan'];
@@ -96,6 +98,7 @@ export class Menu {
   private statusIsError = false;
 
   constructor(handlers: MenuHandlers) {
+    document.getElementById('app-version')!.textContent = `v${GAME_VERSION}`;
     this.nick.maxLength = NICK_MAX_CHARS + 1 + ROOM_MAX_CHARS;
     this.nick.value = storage.get('nick') ?? '';
     this.form.addEventListener('submit', (e) => {
@@ -313,8 +316,9 @@ const PUBLIC_URL =
   (import.meta.env.VITE_PUBLIC_URL as string | undefined) ||
   'https://muhammedcihansahin.github.io/dolaniyo/';
 
-/** localhost ya da yerel ağ adresi (192.168.x.x, 10.x.x.x, 172.16–31.x.x): dışarıdan açılmaz. */
+/** localhost, Android WebViewAssetLoader ya da yerel ağ adresi (192.168.x.x vb.): dışarıdan açılmaz. */
 function isPrivateHost(host: string): boolean {
+  if (!host || host === 'appassets.androidplatform.net') return true;
   if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return true;
   if (host.endsWith('.local')) return true;
   const m = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(host);
@@ -327,10 +331,11 @@ function isPrivateHost(host: string): boolean {
 /**
  * Arkadaşlara gönderilecek bağlantı. Odalar iki tarayıcı arasında doğrudan çalıştığı için
  * arkadaşın oyunu hangi adresten açtığı fark etmez. Oyun bu bilgisayarda yerelden
- * (Oyna.exe / npm run dev) açıldıysa yerel adres başka evden açılamaz: herkese açık adres verilir.
+ * (Oyna.exe / npm run dev) ya da Android uygulamasından açıldıysa herkese açık adres verilir.
  */
 export function roomLink(room: RoomInfo): string {
-  const url = new URL(isPrivateHost(location.hostname) ? PUBLIC_URL : location.href);
+  const usePublic = isAndroidApp() || isPrivateHost(location.hostname);
+  const url = new URL(usePublic ? PUBLIC_URL : location.href);
   url.search = '';
   url.hash = '';
   url.searchParams.set('oda', room.code);

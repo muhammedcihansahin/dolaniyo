@@ -1,4 +1,5 @@
 import { onLangChange, t } from '../i18n';
+import { isAndroidApp } from '../platform/android';
 
 // Safari (iPad) yalnızca önekli API'yi destekler; iPhone Safari hiç desteklemez (düğme gizlenir)
 interface WebkitDocument {
@@ -21,7 +22,7 @@ export class Fullscreen {
   private readonly btn = document.getElementById('fs-btn') as HTMLButtonElement;
 
   constructor() {
-    if (!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled)) {
+    if (isAndroidApp() || !(doc.fullscreenEnabled || doc.webkitFullscreenEnabled)) {
       this.btn.hidden = true;
       return;
     }

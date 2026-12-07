@@ -1,9 +1,11 @@
+import { isAndroidApp } from '../platform/android';
+
 /**
  * Dokunmatik mod: en son dokunmatik ekranla mı yoksa fareyle mi oynandığı. İlk değer ana işaretçi
  * türünden gelir; dokunmatik + fareli (ör. Surface) cihazlarda son kullanılana göre değişir.
  * `<body>`'deki `touch` sınıfı arayüz yerleşimini (joystick, hızlanma düğmesi) buna göre seçer.
  */
-let touch = matchMedia('(pointer: coarse)').matches;
+let touch = matchMedia('(pointer: coarse)').matches || isAndroidApp();
 const listeners: ((touch: boolean) => void)[] = [];
 
 function set(value: boolean): void {

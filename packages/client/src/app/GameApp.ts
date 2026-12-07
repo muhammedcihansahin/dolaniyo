@@ -18,6 +18,7 @@ import { storage } from '../storage';
 import { Hud, type MinimapSnake } from '../ui/Hud';
 import { Fullscreen } from '../ui/Fullscreen';
 import { Menu } from '../ui/Menu';
+import { registerAndroidBackHandler } from '../platform/android';
 
 type Mode = 'menu' | 'playing' | 'dying';
 
@@ -127,6 +128,13 @@ export class GameApp {
       if (this.mode === 'playing') this.game.changeSpeed(change);
     };
     this.hud = new Hud(() => this.leaveToMenu());
+    registerAndroidBackHandler(() => {
+      if (this.mode === 'playing') {
+        this.leaveToMenu();
+        return true;
+      }
+      return false;
+    });
     this.menu.show(null);
 
     const code = normalizeRoomCode(new URLSearchParams(location.search).get(ROOM_PARAM) ?? '');

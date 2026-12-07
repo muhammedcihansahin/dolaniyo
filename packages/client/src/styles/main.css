@@ -341,6 +341,17 @@ body {
   opacity: 0.85;
 }
 
+#app-version {
+  position: fixed;
+  right: var(--edge-r);
+  bottom: var(--edge-b);
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  opacity: 0.72;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
 /* ---------- HUD ---------- */
 
 #hud {

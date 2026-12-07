@@ -21,6 +21,8 @@
     "format": "prettier --write .",
     "bench": "tsx tools/simbench.ts",
     "launcher": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/launcher/build.ps1",
+    "android:sync": "node tools/android-build.mjs --sync-only",
+    "android:apk": "node tools/android-build.mjs",
     "deploy:login": "wrangler login",
     "deploy:setup": "wrangler pages project create cihanio --production-branch main",
     "deploy": "npm run build && wrangler pages deploy packages/client/dist --project-name cihanio --branch main"

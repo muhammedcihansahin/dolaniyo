@@ -5,6 +5,18 @@ Tarayıcıda oynanan neon yılan oyunu: tek başına botlara karşı veya intern
 **Oyna: https://muhammedcihansahin.github.io/dolaniyo/** (ücretsiz, kurulum gerekmez; telefonda da çalışır)
 
 Yol haritası ve tasarım kararları: [CURRENT_PLAN.md](CURRENT_PLAN.md).
+Kalıcı kurallar, ilerleme takibi ve görevler: [PROJE_KURALLARI.md](PROJE_KURALLARI.md) · [ILERLEME.md](ILERLEME.md).
+
+## Android
+
+Hazır imzalı APK dosyaları ana dizindeki [`apkler/`](apkler/) klasöründe tutulur (`apkler/dolaniyo-v1.0.apk`).
+Android uygulamasını sıfırdan derleyip güncellemek için (Java 21 + Android SDK gerekir):
+
+```bash
+npm run android:apk
+```
+
+Yalnızca derlenen web istemcisini (`packages/client/dist`) Android varlıklarına kopyalamak için: `npm run android:sync`.
 
 ## Gereksinimler
 

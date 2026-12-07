@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Neon glowing food orbs -->
+    <path
+        android:fillColor="#ffe14d"
+        android:pathData="M78,34 m-4.5,0 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0" />
+    <path
+        android:fillColor="#ffe14d"
+        android:fillAlpha="0.32"
+        android:pathData="M78,34 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+
+    <!-- Snake outer glow -->
+    <path
+        android:pathData="M28,72 C28,50 44,44 54,54 C64,64 78,56 72,42 C68,34 54,32 45,38"
+        android:strokeWidth="18"
+        android:strokeColor="#334de8ff"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Snake body -->
+    <path
+        android:pathData="M28,72 C28,50 44,44 54,54 C64,64 78,56 72,42 C68,34 54,32 45,38"
+        android:strokeWidth="11.5"
+        android:strokeColor="#4de8ff"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Snake inner highlight -->
+    <path
+        android:pathData="M28,72 C28,50 44,44 54,54 C64,64 78,56 72,42 C68,34 54,32 45,38"
+        android:strokeWidth="4.5"
+        android:strokeColor="#a6f5ff"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Snake head -->
+    <path
+        android:fillColor="#4de8ff"
+        android:pathData="M42,40 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+
+    <!-- Eyes -->
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M39,37 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M43,43 m-2.3,0 a2.3,2.3 0 1,0 4.6,0 a2.3,2.3 0 1,0 -4.6,0" />
+    <path
+        android:fillColor="#0a1633"
+        android:pathData="M38.2,36.6 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path
+        android:fillColor="#0a1633"
+        android:pathData="M42.2,42.6 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+</vector>
