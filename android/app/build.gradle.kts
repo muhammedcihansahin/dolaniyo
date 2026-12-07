@@ -24,11 +24,15 @@ android {
 
     signingConfigs {
         create("sideload") {
+            fun envOr(name: String, fallback: String): String =
+                System.getenv(name)?.takeIf { it.isNotBlank() } ?: fallback
+
             val envStoreFile = System.getenv("RELEASE_KEYSTORE_FILE")
-            storeFile = if (!envStoreFile.isNullOrBlank()) file(envStoreFile) else file("../sideload.keystore")
-            storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD") ?: "android"
-            keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: "dolaniyo"
-            keyPassword = System.getenv("RELEASE_KEY_PASSWORD") ?: "android"
+            storeFile =
+                if (!envStoreFile.isNullOrBlank()) file(envStoreFile) else file("../sideload.keystore")
+            storePassword = envOr("RELEASE_KEYSTORE_PASSWORD", "android")
+            keyAlias = envOr("RELEASE_KEY_ALIAS", "dolaniyo")
+            keyPassword = envOr("RELEASE_KEY_PASSWORD", "android")
         }
     }
 

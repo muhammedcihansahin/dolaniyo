@@ -1,0 +1,112 @@
+# main dalına her ilgili push'ta (veya elle tetiklendiğinde) imzalı Android APK üretir,
+# doğrulayıp GitHub Actions artifact'i ve main dalında GitHub Release olarak yayınlar.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - 'android/**'
+      - 'tools/android-build.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/android.yml'
+  pull_request:
+    paths:
+      - 'packages/**'
+      - 'android/**'
+      - 'tools/android-build.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      apk_name: ${{ steps.ver.outputs.apk_name }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Read app version
+        id: ver
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const src = fs.readFileSync('packages/shared/src/version.ts', 'utf8');
+            const m = /GAME_VERSION\s*=\s*['\"]([^'\"]+)['\"]/.exec(src);
+            if (!m) process.exit(1);
+            const v = m[1];
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'version=' + v + '\napk_name=dolaniyo-v' + v + '.apk\n');
+          "
+
+      - name: Build Android APK
+        run: npm run android:apk
+        env:
+          VITE_TURN_URL: ${{ vars.TURN_URL }}
+          VITE_ICE_SERVERS: ${{ vars.ICE_SERVERS }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+
+      - name: Verify APK
+        run: |
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --verbose "apkler/${{ steps.ver.outputs.apk_name }}"
+          "$BUILD_TOOLS/aapt2" dump badging "apkler/${{ steps.ver.outputs.apk_name }}" | head -n 10
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dolaniyo-v${{ steps.ver.outputs.version }}-apk
+          path: apkler/${{ steps.ver.outputs.apk_name }}
+          if-no-files-found: error
+
+  release:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dolaniyo-v${{ needs.build.outputs.version }}-apk
+          path: release-assets
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ needs.build.outputs.version }}"
+          APK="release-assets/${{ needs.build.outputs.apk_name }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "Yılan.io ${TAG}" --generate-notes
+          fi

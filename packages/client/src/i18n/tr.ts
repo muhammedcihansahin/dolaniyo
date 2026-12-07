@@ -41,13 +41,18 @@ export const tr = {
   'menu.hapticsOn': 'Titreşim: Açık',
   'menu.hapticsOff': 'Titreşim: Kapalı',
   'menu.leaveRoom': 'Odadan çık',
+  'menu.offlineNote':
+    'Çevrimdışı mod — botlara karşı oynayabilirsin; arkadaş odaları için internet gerekir.',
   'menu.connecting': 'Bağlanıyor…',
   'menu.reconnecting': 'Oda kapandı, yeniden bağlanmaya çalışılıyor…',
   'error.notFound': 'Bu kodla bir oda bulunamadı.',
   'error.full': 'Oda dolu.',
   'error.badRequest': 'Geçersiz istek.',
   'error.badCode': 'Oda kodu 5 karakterdir (ör. K7QXP).',
-  'error.version': 'Oyun güncellendi; sayfayı yenile.',
+  'error.version':
+    'Sürüm uyumsuz (sendeki {version}). Sayfayı yenile ya da arkadaşınla aynı sürümü kullan.',
+  'error.versionAndroid': 'Sürüm uyumsuz (sendeki {version}). Güncel APK sürümünü yükle.',
+  'error.offline': 'İnternet bağlantısı yok. Çevrimdışı olarak botlara karşı oynayabilirsin.',
   'error.p2pFailed':
     'Oda bulundu ama arkadaşının tarayıcısına bağlanılamadı (ağ izin vermedi). Tekrar dene; olmazsa biriniz farklı bir ağa (ör. Wi-Fi yerine mobil veri) geçsin. [aktarıcı: sen {here} · kurucu {host}]',
   'error.noAnswer':

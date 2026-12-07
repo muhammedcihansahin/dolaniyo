@@ -86,6 +86,7 @@ export class Menu {
   private readonly joinForm = document.getElementById('join-form') as HTMLFormElement;
   private readonly codeInput = document.getElementById('room-code-input') as HTMLInputElement;
   private readonly joinBtn = document.getElementById('join-btn') as HTMLButtonElement;
+  private readonly offlineNote = document.getElementById('offline-note')!;
 
   private readonly roomPanel = document.getElementById('room-panel')!;
   private readonly roomCode = document.getElementById('room-code')!;
@@ -107,6 +108,8 @@ export class Menu {
   private statusKey: MessageKey | null = null;
   private statusParams: Record<string, string> | undefined;
   private statusIsError = false;
+  private busy = false;
+  private online = typeof navigator === 'undefined' ? true : navigator.onLine;
   private orientationMode: OrientationMode =
     storage.get('orientation') === 'landscape' ? 'landscape' : 'auto';
   private hapticsEnabled = storage.get('haptics') !== '0';
@@ -180,6 +183,9 @@ export class Menu {
     this.shareBtn.hidden = !(android || typeof navigator.share === 'function');
     this.shareBtn.addEventListener('click', () => void this.shareLink());
     this.roomLink.addEventListener('focus', () => this.roomLink.select());
+    window.addEventListener('online', () => this.setOnline(true));
+    window.addEventListener('offline', () => this.setOnline(false));
+    this.syncControls();
 
     onLangChange(() => {
       this.nick.placeholder = t('menu.nickPlaceholder');
@@ -195,6 +201,7 @@ export class Menu {
       this.createBtn.textContent = t('menu.createRoom');
       this.codeInput.placeholder = t('menu.roomCodePlaceholder');
       this.joinBtn.textContent = t('menu.joinRoom');
+      this.offlineNote.textContent = t('menu.offlineNote');
       this.copyBtn.textContent = t('menu.copyLink');
       this.shareBtn.textContent = t('menu.shareLink');
       this.leaveBtn.textContent = t('menu.leaveRoom');
@@ -260,10 +267,27 @@ export class Menu {
 
   /** Bağlanırken düğmeleri kilitler. */
   setBusy(busy: boolean): void {
-    for (const el of [this.createBtn, this.joinBtn, this.playBtn, this.leaveBtn])
-      el.disabled = busy;
-    this.codeInput.disabled = busy;
+    this.busy = busy;
+    this.syncControls();
     if (busy) this.setStatus('menu.connecting', false);
+  }
+
+  private setOnline(online: boolean): void {
+    this.online = online;
+    this.syncControls();
+    if (online && this.statusKey === 'error.offline') {
+      this.setStatus(null);
+    }
+  }
+
+  private syncControls(): void {
+    const roomDisabled = this.busy || !this.online;
+    this.createBtn.disabled = roomDisabled;
+    this.joinBtn.disabled = roomDisabled;
+    this.codeInput.disabled = roomDisabled;
+    this.playBtn.disabled = this.busy;
+    this.leaveBtn.disabled = this.busy;
+    this.offlineNote.hidden = this.online;
   }
 
   /** `params`: metindeki yer tutucular (ör. bağlantı hatasının ayrıntısı). */

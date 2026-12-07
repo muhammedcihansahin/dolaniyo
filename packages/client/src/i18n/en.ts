@@ -43,13 +43,18 @@ export const en: Record<MessageKey, string> = {
   'menu.hapticsOn': 'Vibration: On',
   'menu.hapticsOff': 'Vibration: Off',
   'menu.leaveRoom': 'Leave room',
+  'menu.offlineNote':
+    'Offline mode — you can play against bots; internet is required for friend rooms.',
   'menu.connecting': 'Connecting…',
   'menu.reconnecting': 'The room closed; trying to reconnect…',
   'error.notFound': 'No room found with that code.',
   'error.full': 'The room is full.',
   'error.badRequest': 'Invalid request.',
   'error.badCode': 'Room codes are 5 characters (e.g. K7QXP).',
-  'error.version': 'The game was updated; refresh the page.',
+  'error.version':
+    'Version mismatch (yours is {version}). Refresh the page or use the same version as your friend.',
+  'error.versionAndroid': 'Version mismatch (yours is {version}). Install the latest APK update.',
+  'error.offline': 'No internet connection. You can still play offline against bots.',
   'error.p2pFailed':
     "Found the room but couldn't connect to your friend's browser (the network blocked it). Try again; if it still fails, one of you should switch networks (e.g. mobile data instead of Wi-Fi). [relay: you {here} · host {host}]",
   'error.noAnswer':

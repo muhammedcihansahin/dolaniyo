@@ -9,8 +9,9 @@ Kalıcı kurallar, ilerleme takibi ve görevler: [PROJE_KURALLARI.md](PROJE_KURA
 
 ## Android
 
-Hazır imzalı APK dosyaları ana dizindeki [`apkler/`](apkler/) klasöründe tutulur (güncel sürüm: `apkler/dolaniyo-v1.1.apk`).
-Android uygulamasını sıfırdan derleyip güncellemek için (Java 21 + Android SDK gerekir):
+Hazır imzalı APK dosyaları ana dizindeki [`apkler/`](apkler/) klasöründe tutulur (güncel sürüm: `apkler/dolaniyo-v1.2.apk`).
+`main` dalına yapılan ilgili push'larda [`.github/workflows/android.yml`](.github/workflows/android.yml) depo değişkenlerindeki (`TURN_URL` / `ICE_SERVERS`) aktarıcı ayarlarıyla APK'yı otomatik derleyip GitHub Releases altında da yayınlar.
+Android uygulamasını yerelde derleyip güncellemek için (Java 21 + Android SDK gerekir):
 
 ```bash
 npm run android:apk

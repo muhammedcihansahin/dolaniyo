@@ -1,5 +1,6 @@
 import {
   DT,
+  GAME_VERSION,
   SNAKE_COLOR_COUNT,
   guestName,
   normalizeRoomCode,
@@ -19,6 +20,7 @@ import { Hud, type MinimapSnake } from '../ui/Hud';
 import { Fullscreen } from '../ui/Fullscreen';
 import { Menu } from '../ui/Menu';
 import {
+  isAndroidApp,
   registerAndroidBackHandler,
   registerAndroidOpenRoomHandler,
   vibrateAndroid,
@@ -225,6 +227,10 @@ export class GameApp {
   /** `quiet`: başarısızlıkta hata gösterme (yeniden bağlanma denemeleri). */
   private async connectRoom(req: JoinRequest, quiet = false): Promise<boolean> {
     if (this.connecting || this.net || this.mode !== 'menu') return false;
+    if (!navigator.onLine) {
+      if (!quiet) this.menu.setStatus('error.offline');
+      return false;
+    }
     this.connecting = true;
     this.menu.setBusy(true);
     try {
@@ -236,7 +242,8 @@ export class GameApp {
       const code: NetErrorCode = netErr?.code ?? 'unreachable';
       this.setRoomParam(null);
       setHostedRoom(null);
-      this.menu.setStatus(quiet ? null : `error.${code}`, true, netErr?.params);
+      if (quiet) this.menu.setStatus(null);
+      else this.showNetError(code, netErr?.params);
       return false;
     } finally {
       this.connecting = false;
@@ -288,8 +295,19 @@ export class GameApp {
     this.setRoomParam(null);
     setHostedRoom(null);
     if (this.mode !== 'menu') this.toMenu(score !== null ? Math.floor(score) : null);
-    this.menu.setStatus(code ? `error.${code}` : null);
+    if (code) this.showNetError(code);
+    else this.menu.setStatus(null);
     if (code === 'closed' && !net.room.hosting) void this.rejoin(net.room.code);
+  }
+
+  private showNetError(code: NetErrorCode, params?: Record<string, string>): void {
+    if (code === 'version') {
+      this.menu.setStatus(isAndroidApp() ? 'error.versionAndroid' : 'error.version', true, {
+        version: `v${GAME_VERSION}`,
+      });
+      return;
+    }
+    this.menu.setStatus(`error.${code}`, true, params);
   }
 
   /** Sayfa yenilenince aynı odaya dönülsün diye kodu adres çubuğunda tutar. */
