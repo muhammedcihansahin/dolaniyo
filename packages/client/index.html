@@ -66,6 +66,10 @@
           <input id="speed" type="range" min="50" max="500" step="5" />
           <output id="speed-value" for="speed"></output>
         </label>
+        <div id="android-settings" class="toggle-row" hidden>
+          <button id="orientation-btn" type="button" class="btn btn-toggle"></button>
+          <button id="haptics-btn" type="button" class="btn btn-toggle"></button>
+        </div>
         <div class="friends-row">
           <span id="friends-title" class="panel-title"></span>
           <button id="room-create" type="button" class="btn"></button>
@@ -91,6 +95,7 @@
         <div class="room-link-row">
           <input id="room-link" type="text" readonly />
           <button id="room-copy" type="button" class="btn"></button>
+          <button id="room-share" type="button" class="btn" hidden></button>
         </div>
         <button id="room-leave" type="button" class="btn btn-dim"></button>
       </div>

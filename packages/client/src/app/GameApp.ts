@@ -18,7 +18,11 @@ import { storage } from '../storage';
 import { Hud, type MinimapSnake } from '../ui/Hud';
 import { Fullscreen } from '../ui/Fullscreen';
 import { Menu } from '../ui/Menu';
-import { registerAndroidBackHandler } from '../platform/android';
+import {
+  registerAndroidBackHandler,
+  registerAndroidOpenRoomHandler,
+  vibrateAndroid,
+} from '../platform/android';
 
 type Mode = 'menu' | 'playing' | 'dying';
 
@@ -135,6 +139,7 @@ export class GameApp {
       }
       return false;
     });
+    registerAndroidOpenRoomHandler((rawCode) => this.openRoomFromDeepLink(rawCode));
     this.menu.show(null);
 
     const code = normalizeRoomCode(new URLSearchParams(location.search).get(ROOM_PARAM) ?? '');
@@ -206,6 +211,15 @@ export class GameApp {
       return;
     }
     void this.connectRoom({ t: 'join', code });
+  }
+
+  private openRoomFromDeepLink(rawCode: string): void {
+    const code = normalizeRoomCode(rawCode);
+    if (!code || this.net?.room.code === code) return;
+    if (this.mode === 'playing') this.leaveToMenu();
+    else if (this.mode === 'dying') this.toMenu(null);
+    if (this.net) this.exitRoom(null);
+    this.joinRoom(code);
   }
 
   /** `quiet`: başarısızlıkta hata gösterme (yeniden bağlanma denemeleri). */
@@ -308,7 +322,10 @@ export class GameApp {
         break;
       }
       this.renderer.onEvents(game.lastEvents, playerId);
-      if (playerId) this.countKills(game.lastEvents, playerId);
+      if (playerId) {
+        this.countKills(game.lastEvents, playerId);
+        this.triggerHaptics(game.lastEvents, playerId);
+      }
       this.acc -= DT;
       steps++;
     }
@@ -326,6 +343,18 @@ export class GameApp {
       if (e.type === 'died' && e.killerId === playerId && e.id !== playerId) {
         this.kills++;
         this.statsTimer = 0;
+      }
+    }
+  }
+
+  private triggerHaptics(events: readonly SimEvent[], playerId: number): void {
+    for (const e of events) {
+      if (e.type === 'died' && e.id === playerId) {
+        vibrateAndroid('death');
+      } else if (e.type === 'died' && e.killerId === playerId) {
+        vibrateAndroid('kill');
+      } else if (e.type === 'blackHole') {
+        vibrateAndroid('blackHole');
       }
     }
   }

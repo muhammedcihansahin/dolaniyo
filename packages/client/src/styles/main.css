@@ -291,12 +291,34 @@ body {
   font-size: 0.9rem;
 }
 
+.toggle-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-toggle {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.88rem;
+  padding: 0.42rem 0.6rem;
+  text-align: center;
+}
+
+.btn-toggle.off {
+  color: var(--text-dim);
+  border-color: rgba(159, 180, 217, 0.45);
+}
+
 .room-link-row {
   display: flex;
 }
 
 #room-link {
   font-size: max(16px, 0.85rem);
+}
+
+#room-share {
+  margin-left: 0.4rem;
 }
 
 #menu-status {

@@ -1,4 +1,5 @@
 import {
+  GAME_NAME,
   GAME_VERSION,
   MAX_BOTS,
   NICK_MAX_CHARS,
@@ -11,7 +12,13 @@ import {
 import { onLangChange, t, type MessageKey } from '../i18n';
 import { isTouch, onTouchChange } from '../input/device';
 import type { RoomInfo } from '../net/NetGame';
-import { isAndroidApp } from '../platform/android';
+import {
+  isAndroidApp,
+  setAndroidOrientation,
+  shareAndroidRoom,
+  vibrateAndroid,
+  type OrientationMode,
+} from '../platform/android';
 import { storage } from '../storage';
 
 const LOGO_WORDS = ['Yılan', 'Dolan', 'Cihan'];
@@ -72,6 +79,9 @@ export class Menu {
   private readonly botsValue = document.getElementById('bots-value')!;
   private readonly speed = document.getElementById('speed') as HTMLInputElement;
   private readonly speedValue = document.getElementById('speed-value')!;
+  private readonly androidSettings = document.getElementById('android-settings')!;
+  private readonly orientationBtn = document.getElementById('orientation-btn') as HTMLButtonElement;
+  private readonly hapticsBtn = document.getElementById('haptics-btn') as HTMLButtonElement;
   private readonly createBtn = document.getElementById('room-create') as HTMLButtonElement;
   private readonly joinForm = document.getElementById('join-form') as HTMLFormElement;
   private readonly codeInput = document.getElementById('room-code-input') as HTMLInputElement;
@@ -82,6 +92,7 @@ export class Menu {
   private readonly roomMeta = document.getElementById('room-meta')!;
   private readonly roomLink = document.getElementById('room-link') as HTMLInputElement;
   private readonly copyBtn = document.getElementById('room-copy') as HTMLButtonElement;
+  private readonly shareBtn = document.getElementById('room-share') as HTMLButtonElement;
   private readonly leaveBtn = document.getElementById('room-leave') as HTMLButtonElement;
   private readonly roomSpeedRow = document.getElementById('room-speed-row')!;
   private readonly roomSpeed = document.getElementById('room-speed') as HTMLInputElement;
@@ -96,6 +107,9 @@ export class Menu {
   private statusKey: MessageKey | null = null;
   private statusParams: Record<string, string> | undefined;
   private statusIsError = false;
+  private orientationMode: OrientationMode =
+    storage.get('orientation') === 'landscape' ? 'landscape' : 'auto';
+  private hapticsEnabled = storage.get('haptics') !== '0';
 
   constructor(handlers: MenuHandlers) {
     document.getElementById('app-version')!.textContent = `v${GAME_VERSION}`;
@@ -128,6 +142,25 @@ export class Menu {
       handlers.speedChanged(this.speedScale);
     });
 
+    const android = isAndroidApp();
+    this.androidSettings.hidden = !android;
+    if (android) {
+      setAndroidOrientation(this.orientationMode);
+      this.orientationBtn.addEventListener('click', () => {
+        this.orientationMode = this.orientationMode === 'auto' ? 'landscape' : 'auto';
+        storage.set('orientation', this.orientationMode);
+        setAndroidOrientation(this.orientationMode);
+        this.renderAndroidSettings();
+        vibrateAndroid('tap');
+      });
+      this.hapticsBtn.addEventListener('click', () => {
+        this.hapticsEnabled = !this.hapticsEnabled;
+        storage.set('haptics', this.hapticsEnabled ? '1' : '0');
+        this.renderAndroidSettings();
+        if (this.hapticsEnabled) vibrateAndroid('tap');
+      });
+    }
+
     this.roomSpeed.min = this.speed.min;
     this.roomSpeed.max = this.speed.max;
     this.roomSpeed.addEventListener('input', () => {
@@ -144,6 +177,8 @@ export class Menu {
     });
     this.leaveBtn.addEventListener('click', () => handlers.leaveRoom());
     this.copyBtn.addEventListener('click', () => this.copyLink());
+    this.shareBtn.hidden = !(android || typeof navigator.share === 'function');
+    this.shareBtn.addEventListener('click', () => void this.shareLink());
     this.roomLink.addEventListener('focus', () => this.roomLink.select());
 
     onLangChange(() => {
@@ -154,12 +189,14 @@ export class Menu {
       document.getElementById('speed-label')!.textContent = t('menu.speed');
       document.getElementById('room-speed-label')!.textContent = t('menu.roomSpeed');
       this.renderSpeed();
+      this.renderAndroidSettings();
       document.getElementById('friends-title')!.textContent = t('menu.friends');
       document.getElementById('room-label')!.textContent = t('menu.room');
       this.createBtn.textContent = t('menu.createRoom');
       this.codeInput.placeholder = t('menu.roomCodePlaceholder');
       this.joinBtn.textContent = t('menu.joinRoom');
       this.copyBtn.textContent = t('menu.copyLink');
+      this.shareBtn.textContent = t('menu.shareLink');
       this.leaveBtn.textContent = t('menu.leaveRoom');
       document.title = t('doc.title');
       this.renderTip();
@@ -265,9 +302,37 @@ export class Menu {
     this.speedValue.textContent = speedLabel(this.speedScale);
   }
 
+  private renderAndroidSettings(): void {
+    if (this.androidSettings.hidden) return;
+    this.orientationBtn.textContent = t(
+      this.orientationMode === 'landscape' ? 'menu.orientationLandscape' : 'menu.orientationAuto',
+    );
+    this.orientationBtn.classList.toggle('off', this.orientationMode === 'auto');
+    this.hapticsBtn.textContent = t(this.hapticsEnabled ? 'menu.hapticsOn' : 'menu.hapticsOff');
+    this.hapticsBtn.classList.toggle('off', !this.hapticsEnabled);
+  }
+
   private renderStatus(): void {
     this.status.textContent = this.statusKey ? t(this.statusKey, this.statusParams) : '';
     this.status.classList.toggle('error', this.statusIsError);
+  }
+
+  private async shareLink(): Promise<void> {
+    if (!this.room) return;
+    const url = this.roomLink.value;
+    const code = this.room.code;
+    if (shareAndroidRoom(url, code)) return;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: GAME_NAME,
+          text: t('menu.shareText', { code }),
+          url,
+        });
+      } catch {
+        // Kullanıcı paylaşım penceresini kapattı
+      }
+    }
   }
 
   private async copyLink(): Promise<void> {

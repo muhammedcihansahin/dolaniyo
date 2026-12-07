@@ -2,4 +2,6 @@
 <resources>
     <string name="app_name">Yılan.io</string>
     <string name="exit_toast">Press back again to exit</string>
+    <string name="share_room_title">Share room</string>
+    <string name="share_room_text">Join my Yılan.io room! Code: %1$s\n%2$s</string>
 </resources>

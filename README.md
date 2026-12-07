@@ -9,7 +9,7 @@ Kalıcı kurallar, ilerleme takibi ve görevler: [PROJE_KURALLARI.md](PROJE_KURA
 
 ## Android
 
-Hazır imzalı APK dosyaları ana dizindeki [`apkler/`](apkler/) klasöründe tutulur (`apkler/dolaniyo-v1.0.apk`).
+Hazır imzalı APK dosyaları ana dizindeki [`apkler/`](apkler/) klasöründe tutulur (güncel sürüm: `apkler/dolaniyo-v1.1.apk`).
 Android uygulamasını sıfırdan derleyip güncellemek için (Java 21 + Android SDK gerekir):
 
 ```bash
