@@ -30,3 +30,10 @@
 - [x] Dokunmatik hızlandırma tuşu (`body.touch #boost-btn`) sağ alt köşeden biraz daha içe (yukarı ve sola) çekildi (`packages/client/src/styles/main.css`).
 - [x] Ana menü logo olasılıkları güncellendi: `Cihan.io` %50, `Dolan.io` %25, `Yılan.io` %25 (`packages/client/src/ui/Menu.ts`).
 - [x] `apkler/dolaniyo-v1.4.apk` üretilip `apksigner` (`Verifies`) ve `aapt2` (`versionCode='5'`, `versionName='1.4'`) ile doğrulandı.
+
+## Hızlanmada Arkadan Yem Bırakmama (`v1.5`, `APP_VERSION_CODE = 6`)
+
+- [x] `packages/shared/src/config.ts`: `boostDropRatio: 0` (skor harcaması ve `boostMinScore` sınırı korunur, kuyruktan yem bırakılmaz).
+- [x] `packages/shared/src/sim/World.ts`: `boostDropRatio > 0` koruması eklendi.
+- [x] `packages/shared/test/world.test.ts`: hızlanma testleri `0` adet `FoodKind.Boost` doğmasını doğrulayacak şekilde güncellendi (54/54 test geçti).
+- [x] `apkler/dolaniyo-v1.5.apk` üretilip `apksigner` (`Verifies`) ve `aapt2` (`versionCode='6'`, `versionName='1.5'`) ile doğrulandı.

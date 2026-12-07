@@ -169,7 +169,7 @@ export const DEFAULT_SIM_CONFIG: Readonly<SimConfig> = {
   boostMinScore: 12,
   boostDrainBase: 2,
   boostDrainK: 0.004,
-  boostDropRatio: 0.4,
+  boostDropRatio: 0,
   boostDropUnitK: 0.002,
   boostDropUnitMin: 1.5,
   boostDropUnitMax: 6,

@@ -304,11 +304,17 @@ export class World implements WorldView {
         (cfg.boostDrainBase + s.score * cfg.boostDrainK) * DT,
       );
       s.score -= drain;
-      s.boostDropAcc += drain * cfg.boostDropRatio;
-      const unit = clamp(s.score * cfg.boostDropUnitK, cfg.boostDropUnitMin, cfg.boostDropUnitMax);
-      while (s.boostDropAcc >= unit) {
-        s.boostDropAcc -= unit;
-        this.dropBoostFood(s, unit);
+      if (cfg.boostDropRatio > 0) {
+        s.boostDropAcc += drain * cfg.boostDropRatio;
+        const unit = clamp(
+          s.score * cfg.boostDropUnitK,
+          cfg.boostDropUnitMin,
+          cfg.boostDropUnitMax,
+        );
+        while (s.boostDropAcc >= unit) {
+          s.boostDropAcc -= unit;
+          this.dropBoostFood(s, unit);
+        }
       }
     }
 

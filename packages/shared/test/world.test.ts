@@ -214,7 +214,7 @@ describe('World — hareket ve büyüme', () => {
 });
 
 describe('World — hızlanma', () => {
-  it('boost skoru düşürür ve kuyruktan yem bırakır', () => {
+  it('boost skoru düşürür ama kuyruktan yem bırakmaz', () => {
     const w = emptyWorld();
     const s = w.addSnake({ name: 'a', color: 5, x: 0, y: 0, angle: 0, score: 300 });
     w.setInput(s.id, 0, true);
@@ -226,14 +226,12 @@ describe('World — hızlanma', () => {
     for (let i = 0; i < w.food.highWater; i++) {
       if (w.food.alive[i] && w.food.kind[i] === FoodKind.Boost) {
         dropped += w.food.value[i]!;
-        expect(w.food.color[i]).toBe(5);
       }
     }
-    expect(dropped).toBeGreaterThan(0);
-    expect(dropped).toBeLessThanOrEqual((300 - s.score) * w.cfg.boostDropRatio + 1e-6);
+    expect(dropped).toBe(0);
   });
 
-  it('boost yemi seyrek düşer (saniyede birkaç tane)', () => {
+  it('yüksek skorda da hızlanınca arkadan yem bırakmaz', () => {
     const w = emptyWorld();
     const s = w.addSnake({ name: 'a', color: 5, x: -2000, y: 0, angle: 0, score: 1000 });
     w.setInput(s.id, 0, true);
@@ -242,8 +240,7 @@ describe('World — hızlanma', () => {
     for (let i = 0; i < w.food.highWater; i++) {
       if (w.food.alive[i] && w.food.kind[i] === FoodKind.Boost) pellets++;
     }
-    expect(pellets).toBeGreaterThanOrEqual(2);
-    expect(pellets).toBeLessThanOrEqual(8);
+    expect(pellets).toBe(0);
   });
 
   it('hızlanma sıçramaz: boost hızına kısa bir geçişle çıkar, bırakınca yumuşakça iner', () => {
