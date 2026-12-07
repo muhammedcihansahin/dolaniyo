@@ -1,8 +1,8 @@
 # İlerleme Takibi (`dolaniyo` / Yılan.io)
 
 - **GitHub Deposu:** <https://github.com/muhammedcihansahin/dolaniyo> (`main`)
-- **Aktif Sürüm:** `v1.3` (`APP_VERSION_CODE = 4`)
-- **Son Üretilen APK:** `apkler/dolaniyo-v1.3.apk` (2.75 MB, imzalı ve doğrulanmış)
+- **Aktif Sürüm:** `v1.4` (`APP_VERSION_CODE = 5`)
+- **Son Üretilen APK:** `apkler/dolaniyo-v1.4.apk` (2.75 MB, imzalı ve doğrulanmış)
 - **Web Adresi:** <https://muhammedcihansahin.github.io/dolaniyo/>
 
 ## Görev Durumu
@@ -12,13 +12,13 @@
 | 01 | [01-android-altyapi-ve-v1.0-apk.md](gorevler/01-android-altyapi-ve-v1.0-apk.md) | `v1.0` | ✅ Tamamlandı |
 | 02 | [02-android-mobil-cila-ve-v1.1.md](gorevler/02-android-mobil-cila-ve-v1.1.md) | `v1.1` | ✅ Tamamlandı |
 | 03 | [03-android-ci-ve-yayin-v1.2.md](gorevler/03-android-ci-ve-yayin-v1.2.md) | `v1.2` | ✅ Tamamlandı |
-| 04 | [04-mobil-harita-konumu-ve-v1.3.md](gorevler/04-mobil-harita-konumu-ve-v1.3.md) | `v1.3` | ✅ Tamamlandı |
+| 04 | [04-mobil-harita-konumu-ve-v1.3.md](gorevler/04-mobil-harita-konumu-ve-v1.3.md) | `v1.3`–`v1.4` | ✅ Tamamlandı |
 
 ## Tamamlananlar Özeti
 
 - **Kalıcı MD İş Akışı Kuruldu:** `PROJE_KURALLARI.md`, `CLAUDE.md`, `ILERLEME.md` ve `gorevler/` oluşturuldu.
 - **Görev 01–03 (`v1.0`–`v1.2`):** Android `WebViewAssetLoader` kabuğu, uygulama içi sürüm gösterimi, yerel paylaşım penceresi, derin bağlantı, ekran yönü & titreşim ayarları, çevrimdışı/ağ durumu cilası ve GitHub Actions otomatik Release hattı eklendi.
-- **Görev 04 (`v1.3`):** Cihaz testi geri bildirimi üzerine dokunmatik modda mini harita sol alt köşeden sol üst köşeye taşındı, istatistikler üst orta şeride alındı, alt kontrol alanları tamamen boşaltıldı ve `apkler/dolaniyo-v1.3.apk` (`versionCode='4'`) üretilip doğrulandı.
+- **Görev 04 (`v1.3`–`v1.4`):** Cihaz testi geri bildirimleri üzerine dokunmatik modda mini harita sol üste taşındı, istatistikler üst şeride alındı, hızlandırma tuşu hafif üste ve sola çekildi, girişte `Cihan.io` logosu çıkma ihtimali %50'ye yükseltildi ve `apkler/dolaniyo-v1.4.apk` (`versionCode='5'`) üretilip doğrulandı.
 
 ## Sıradaki İsteğe Bağlı Adımlar ("haydi devam")
 

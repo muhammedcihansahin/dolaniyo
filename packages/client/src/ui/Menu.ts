@@ -21,7 +21,8 @@ import {
 } from '../platform/android';
 import { storage } from '../storage';
 
-const LOGO_WORDS = ['Yılan', 'Dolan', 'Cihan'];
+// Cihan.io biraz daha sık (%50), Dolan.io ve Yılan.io %25'er ihtimalle çıkar
+const LOGO_WORDS = ['Cihan', 'Cihan', 'Dolan', 'Yılan'];
 
 const DESKTOP_TIPS: MessageKey[] = [
   'menu.tip.boost',

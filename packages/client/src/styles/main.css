@@ -631,8 +631,8 @@ body.touch #joystick.active {
 body.touch #boost-btn {
   --size: clamp(68px, 17vmin, 120px);
   position: absolute;
-  right: var(--edge-r);
-  bottom: var(--edge-b);
+  right: calc(var(--edge-r) + clamp(24px, 7vmin, 56px));
+  bottom: calc(var(--edge-b) + clamp(24px, 7vmin, 56px));
   display: grid;
   place-items: center;
   width: var(--size);

@@ -24,3 +24,9 @@
 - Prettier, `npm run typecheck` ve `npm test` (54/54) hatasız geçti.
 - `apksigner verify --verbose --print-certs apkler/dolaniyo-v1.3.apk` → `Verifies` (SHA-256 `d8808ed9...`, önceki sürümlerle aynı imza).
 - `aapt2 dump badging apkler/dolaniyo-v1.3.apk` → `com.dolaniyo.app`, `versionCode='4'`, `versionName='1.3'`.
+
+## Ek Cihaz Geri Bildirimi (`v1.4`, `APP_VERSION_CODE = 5`)
+
+- [x] Dokunmatik hızlandırma tuşu (`body.touch #boost-btn`) sağ alt köşeden biraz daha içe (yukarı ve sola) çekildi (`packages/client/src/styles/main.css`).
+- [x] Ana menü logo olasılıkları güncellendi: `Cihan.io` %50, `Dolan.io` %25, `Yılan.io` %25 (`packages/client/src/ui/Menu.ts`).
+- [x] `apkler/dolaniyo-v1.4.apk` üretilip `apksigner` (`Verifies`) ve `aapt2` (`versionCode='5'`, `versionName='1.4'`) ile doğrulandı.
